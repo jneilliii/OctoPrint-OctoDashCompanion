@@ -144,6 +144,7 @@ class OctodashcompanionPlugin(octoprint.plugin.SettingsPlugin,
 	# ~~ BluePrint routes
 
 	@octoprint.plugin.BlueprintPlugin.route("webcam")
+	@Permissions.WEBCAM.require(403)
 	def webcam_route(self):
 		webcam_url = self._settings.global_get(["webcam", "stream"])
 
@@ -177,6 +178,7 @@ class OctodashcompanionPlugin(octoprint.plugin.SettingsPlugin,
 		return response
 
 	@octoprint.plugin.BlueprintPlugin.route("restart")
+	@Permissions.SYSTEM.require(403)
 	def restart_route(self):
 		self._logger.debug("Restart OctoDash request received")
 		import shlex
@@ -189,6 +191,7 @@ class OctodashcompanionPlugin(octoprint.plugin.SettingsPlugin,
 		return flask.jsonify({"restart": True})
 
 	@octoprint.plugin.BlueprintPlugin.route("sleep")
+	@Permissions.SYSTEM.require(403)
 	def sleep_route(self):
 		import subprocess
 		try:
@@ -206,6 +209,7 @@ class OctodashcompanionPlugin(octoprint.plugin.SettingsPlugin,
 		return response
 
 	@octoprint.plugin.BlueprintPlugin.route("switch_instance")
+	@Permissions.SYSTEM.require(403)
 	def switch_instance_route(self):
 		instance = flask.request.values.get("url")
 		instance_name = flask.request.values.get("name")
@@ -235,10 +239,10 @@ class OctodashcompanionPlugin(octoprint.plugin.SettingsPlugin,
 		return flask.jsonify({"instance_url": instance_url})
 
 	def is_blueprint_protected(self):
-		return False
+		return True
 
 	def is_blueprint_csrf_protected(self):
-		return False
+		return True
 
 	# ~~ Access Permissions Hook
 
